@@ -1,0 +1,69 @@
+package org.example;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Task4_3 {
+    private List<Book> books = new ArrayList<>();
+
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    public List<Book> findByAuthor(String author) {
+        List<Book> result = new ArrayList<>();
+
+        for (Book book : books) {
+            if (book.getAuthor().equals(author)) {
+                result.add(book);
+            }
+        }
+
+        return result;
+    }
+
+    public int getTotalPages() {
+        int total = 0;
+
+        for (Book book : books) {
+            total += book.getPages();
+        }
+
+        return total;
+    }
+
+    public List<Book> getUnreadBooks() {
+        List<Book> result = new ArrayList<>();
+
+        for (Book book : books) {
+            if (!book.isRead()) {
+                result.add(book);
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        Task4_3 library = new Task4_3();
+
+        library.addBook(new Book("1984", "Джордж Оруэлл", 328, true));
+        library.addBook(new Book("Скотный двор", "Джордж Оруэлл", 150, false));
+        library.addBook(new Book("Мастер и Маргарита", "Булгаков", 480, true));
+        library.addBook(new Book("Собачье сердце", "Булгаков", 200, false));
+        library.addBook(new Book("Гарри Поттер", "Джоан Роулинг", 500, false));
+        library.addBook(new Book("Кубок огня", "Джоан Роулинг", 600, true));
+
+        System.out.println("Всего страниц: " + library.getTotalPages());
+
+        System.out.println("Книги Джорджа Оруэлла:");
+        for (Book book : library.findByAuthor("Джордж Оруэлл")) {
+            System.out.println(book.describe());
+        }
+
+        System.out.println("Непрочитанные книги:");
+        for (Book book : library.getUnreadBooks()) {
+            System.out.println(book.describe());
+        }
+    }
+}
