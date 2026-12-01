@@ -1,0 +1,42 @@
+package org.example;
+
+public class Task4_2 {
+    private String name;
+    private String favoriteGenre;
+    private Book lastBook;
+
+    public Task4_2(String name, String favoriteGenre) {
+        this.name = name;
+        this.favoriteGenre = favoriteGenre;
+    }
+
+    public void readBook(Book book) {
+        lastBook = book;
+        book.setRead(true);
+    }
+
+    public String getLastBookInfo() {
+        if (lastBook == null) {
+            return "Пока ничего не читал";
+        }
+
+        return lastBook.describe();
+    }
+
+    public static void main(String[] args) {
+        Task4_2 reader1 = new Task4_2("Иван", "Фантастика");
+        Task4_2 reader2 = new Task4_2("Анна", "Роман");
+
+        Book book1 = new Book("1984", "Джордж Оруэлл", 328, false);
+        Book book2 = new Book("Гарри Поттер", "Джоан Роулинг", 500, false);
+        Book book3 = new Book("Мастер и Маргарита", "Булгаков", 480, false);
+
+        reader1.readBook(book1);
+        reader1.readBook(book2);
+
+        reader2.readBook(book3);
+
+        System.out.println("Иван: " + reader1.getLastBookInfo());
+        System.out.println("Анна: " + reader2.getLastBookInfo());
+    }
+}
