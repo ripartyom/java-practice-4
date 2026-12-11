@@ -3,7 +3,7 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Task4_3 {
+public class Library {
     private List<Book> books = new ArrayList<>();
 
     public void addBook(Book book) {
