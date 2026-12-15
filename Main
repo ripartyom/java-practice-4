@@ -1,0 +1,49 @@
+package org.example;
+
+
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Library library = new Library();
+        Book book1 = new Book("Книга1", "УсамсаБенЛаден", 1000, false);
+        Book book2 = new Book("Книга2", "Пчелка", 400, true);
+        Book book3 = new Book("Книга3", "УсамсаБенЛаден", 88, false);
+
+        Reader reader1 = new Reader("Бургер Кинг", "жирни");
+        Reader reader2 = new Reader("Вкусно и точка", "не жирни");
+
+        book1.describe();
+        book2.describe();
+        book3.describe();
+
+        reader1.getLastBookInfo();
+        reader2.getLastBookInfo();
+
+
+        reader1.getLastBookInfo();
+        reader2.getLastBookInfo();
+
+        library.addBook(book1);
+        library.addBook(book2);
+        library.addBook(book3);
+        System.out.println("--------------------------------------------------------------------------");
+
+        System.out.print("Всего страниц: ");
+        System.out.println(library.getTotalPages());
+
+        System.out.println("--------------------------------------------------------------------------");
+        System.out.println("Книги по автору:");
+        List<Book> booksByAuthor = library.findByAuthor("УсамсаБенЛаден");
+        for (Book book : booksByAuthor) {
+            System.out.println(book.describe());
+        }
+
+        System.out.println("--------------------------------------------------------------------------");
+        System.out.println("Не прочитаные книги:");
+        List<Book> UnreadBooks = library.getUnreadBooks();
+        for (Book book : UnreadBooks) {
+            System.out.println(book.describe());
+        }
+    }
+}
