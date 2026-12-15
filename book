@@ -34,17 +34,6 @@ public class Book {
     }
 
     public String describe() {
-        return "Книга: " + title + ", автор " + author +
-                ", " + pages + " стр., прочитана: " + isRead;
-    }
-
-    public static void main(String[] args) {
-        Book book1 = new Book("1984", "Джордж Оруэлл", 328, true);
-        Book book2 = new Book("Мастер и Маргарита", "Булгаков", 480, false);
-        Book book3 = new Book("Преступление и наказание", "Достоевский", 672, true);
-
-        System.out.println(book1.describe());
-        System.out.println(book2.describe());
-        System.out.println(book3.describe());
+        return "Книга: " + title + ", автор " + author + ", " + pages + " стр., прочитана: " + isRead;
     }
 }
