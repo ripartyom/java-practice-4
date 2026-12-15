@@ -1,0 +1,25 @@
+package org.example;
+
+public class Reader {
+    private String name;
+    private String favoriteGenre;
+    private Book lastBook;
+
+    public Reader(String name, String favoriteGenre) {
+        this.name = name;
+        this.favoriteGenre = favoriteGenre;
+    }
+
+    public void readBook(Book book) {
+        lastBook = book;
+        book.setRead(true);
+    }
+
+    public String getLastBookInfo() {
+        if (lastBook == null) {
+            return "Пока ничего не читал";
+        }else {
+            return lastBook.describe();
+        }
+    }
+}
